@@ -8,7 +8,7 @@ jobs:
           uses: actions/setup-java@v6
           with:
             distribution: temurin
-            java-version: 25
+            java-version: '25'
         - name: Check Java version
           run: java --version
         - name: Clone the repo on the runner- checkout code
@@ -17,3 +17,8 @@ jobs:
           run: mvn compile
         - name: package the code into a jar file
           run: mvn package
+        - name: upload the artifact to github repository
+          uses: actions/upload-artifact@v7
+          with:
+            name: java-artifact-v1
+            path: target/*.jar
