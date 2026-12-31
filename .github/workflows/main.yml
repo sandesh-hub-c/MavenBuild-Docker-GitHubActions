@@ -10,11 +10,11 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: install nodejs server on runner
-              uses: actions/setup-node@v7
+              uses: actions/setup-node@v5
               with:
                   node-version: 18
             - name: Checkout the code
-              uses: actions/checkout@v7   
+              uses: actions/checkout@v5   
             - name: Install the dependencies
               run: npm ci 
             - name: Test the code
